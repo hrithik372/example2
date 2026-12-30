@@ -3,7 +3,7 @@ import React from 'react';
 
 export default function AuthLayout() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false, animation: 'fade', gestureEnabled: false }}>
       <Stack.Screen name="lock" />
     </Stack>
   );

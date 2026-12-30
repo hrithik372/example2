@@ -9,7 +9,22 @@ export const ROUTES = {
   root: '/',
   lock: '/(auth)/lock',
   tabs: '/(tabs)',
+  homeTab: '/(tabs)',
+  historyTab: '/(tabs)/history',
+  toolsTab: '/(tabs)/tools',
+  settingsTab: '/(tabs)/settings',
+  calculator: '/calculator',
   infoModal: '/modal/info',
+  securitySettings: '/settings/security',
+  appearanceSettings: '/settings/appearance',
+  recordDetail: (id: string) => ({
+    pathname: '/records/[id]' as const,
+    params: { id },
+  }),
+  categoryDetail: (id: string) => ({
+    pathname: '/categories/[id]' as const,
+    params: { id },
+  }),
 } as const;
 
 export interface DefaultCategorySeed {

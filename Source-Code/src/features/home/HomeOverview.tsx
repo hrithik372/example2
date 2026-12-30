@@ -6,8 +6,10 @@ import {
   AppText,
   Button,
   Card,
+  ListRow,
   MetricCard,
   ScreenContainer,
+  SectionHeader,
   StatusBanner,
 } from '@/components';
 import { APP_CONSTANTS, ROUTES } from '@/constants';
@@ -22,10 +24,10 @@ export function HomeOverview() {
 
   return (
     <ScreenContainer>
-      <View style={[styles.header, { gap: theme.spacing.xs }]}>
+      <View style={{ gap: theme.spacing.xs }}>
         <AppText variant="display">{APP_CONSTANTS.name}</AppText>
         <AppText variant="body" tone="secondary">
-          Modular offline-first workspace — foundation ready.
+          Modular offline-first workspace — navigation ready.
         </AppText>
       </View>
 
@@ -40,11 +42,44 @@ export function HomeOverview() {
         <MetricCard label="Categories" value={categories.length} />
       </View>
 
+      <View style={{ gap: theme.spacing.md }}>
+        <SectionHeader title="Quick Navigation" />
+        <ListRow
+          title="Calculator"
+          subtitle="Open the calculation workspace"
+          iconName="calculator"
+          iconColor={theme.colors.accent}
+          showChevron
+          onPress={() => router.push(ROUTES.calculator)}
+        />
+        <ListRow
+          title="History"
+          subtitle="Browse saved records"
+          iconName="time-outline"
+          iconColor={theme.colors.success}
+          showChevron
+          onPress={() => router.navigate(ROUTES.historyTab)}
+        />
+        <ListRow
+          title="Categories & Tools"
+          subtitle="Explore seeded categories"
+          iconName="grid-outline"
+          iconColor={theme.colors.warning}
+          showChevron
+          onPress={() => router.navigate(ROUTES.toolsTab)}
+        />
+        <ListRow
+          title="Settings"
+          subtitle={`Theme: ${theme.scheme} · Launch lock: ${settings.lockEnabled ? 'On' : 'Off'}`}
+          iconName="settings-outline"
+          iconColor={theme.colors.textSecondary}
+          showChevron
+          onPress={() => router.navigate(ROUTES.settingsTab)}
+        />
+      </View>
+
       <Card style={{ gap: theme.spacing.md }}>
-        <AppText variant="heading">Workspace Status</AppText>
-        <AppText variant="bodySmall" tone="secondary">
-          Launch lock: {settings.lockEnabled ? 'Enabled' : 'Disabled'} · Theme: {theme.scheme}
-        </AppText>
+        <SectionHeader title="Workspace" subtitle="Inspect app architecture and storage status." />
         <Button
           label="Open Workspace Details"
           variant="secondary"
@@ -56,7 +91,6 @@ export function HomeOverview() {
 }
 
 const styles = StyleSheet.create({
-  header: {},
   metricsRow: {
     flexDirection: 'row',
   },

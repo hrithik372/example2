@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React from 'react';
 
 import { Card, EmptyState, ScreenContainer } from '@/components';
+import { ROUTES } from '@/constants';
 import { useTheme } from '@/theme';
 
 export function HistoryOverview() {
@@ -13,7 +15,9 @@ export function HistoryOverview() {
         <EmptyState
           icon={<Ionicons name="time-outline" size={36} color={theme.colors.accent} />}
           title="No records yet"
-          description="Saved SafeCal records, search, filters, and detail views will be connected in Stages 11–13."
+          description="Saved SafeCal records, search, and filters arrive in Stages 11–13. Open the calculator workspace to continue exploring."
+          actionLabel="Open Calculator"
+          onAction={() => router.push(ROUTES.calculator)}
         />
       </Card>
     </ScreenContainer>

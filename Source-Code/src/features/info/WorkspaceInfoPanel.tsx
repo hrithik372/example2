@@ -1,8 +1,9 @@
-import { router } from 'expo-router';
 import React from 'react';
 
 import { AppText, Button, Card, ScreenContainer, SectionHeader } from '@/components';
+import { ROUTES } from '@/constants';
 import { useTheme } from '@/theme';
+import { safeGoBack } from '@/utils';
 
 export function WorkspaceInfoPanel() {
   const { theme } = useTheme();
@@ -22,7 +23,7 @@ export function WorkspaceInfoPanel() {
           Expo SDK 58 · TypeScript strict · Expo Router · expo-sqlite WAL + migrations · Zustand ·
           Zod
         </AppText>
-        <Button label="Close" onPress={() => router.back()} />
+        <Button label="Close" onPress={() => safeGoBack(ROUTES.tabs)} />
       </Card>
     </ScreenContainer>
   );

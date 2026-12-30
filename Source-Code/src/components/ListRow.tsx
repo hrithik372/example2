@@ -1,7 +1,8 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useTheme } from '@/theme';
+import { touchTargetMinHeight, useTheme } from '@/theme';
 import type { SafeIconName } from '@/utils';
 
 import { AppText } from './AppText';
@@ -16,6 +17,10 @@ export interface ListRowProps {
   iconBackgroundColor?: string;
   trailing?: React.ReactNode;
   elevated?: boolean;
+  onPress?: () => void;
+  showChevron?: boolean;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
 }
 
 export function ListRow({
@@ -26,11 +31,15 @@ export function ListRow({
   iconBackgroundColor,
   trailing,
   elevated = true,
+  onPress,
+  showChevron = false,
+  accessibilityLabel,
+  accessibilityHint,
 }: ListRowProps) {
   const { theme } = useTheme();
 
-  return (
-    <Card elevated={elevated} style={[styles.row, { gap: theme.spacing.md }]}>
+  const content = (
+    <>
       {iconName ? (
         <IconBadge
           name={iconName}
@@ -47,7 +56,45 @@ export function ListRow({
         ) : null}
       </View>
       {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
-    </Card>
+      {showChevron ? (
+        <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />
+      ) : null}
+    </>
+  );
+
+  if (!onPress) {
+    return (
+      <Card elevated={elevated} style={[styles.row, { gap: theme.spacing.md }]}>
+        {content}
+      </Card>
+    );
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityHint={accessibilityHint}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.row,
+        styles.interactive,
+        {
+          gap: theme.spacing.md,
+          padding: theme.spacing.lg,
+          borderRadius: theme.radii.lg,
+          borderWidth: 1,
+          borderColor: theme.colors.border,
+          backgroundColor: pressed
+            ? theme.colors.surfaceMuted
+            : elevated
+              ? theme.colors.surfaceElevated
+              : theme.colors.surface,
+        },
+      ]}
+    >
+      {content}
+    </Pressable>
   );
 }
 
@@ -55,6 +102,10 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: touchTargetMinHeight,
+  },
+  interactive: {
+    width: '100%',
   },
   textWrap: {
     flex: 1,

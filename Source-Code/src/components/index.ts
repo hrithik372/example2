@@ -8,6 +8,8 @@ export { EmptyState } from './EmptyState';
 export type { EmptyStateProps } from './EmptyState';
 export { ErrorBoundary } from './ErrorBoundary';
 export type { ErrorBoundaryProps } from './ErrorBoundary';
+export { HeaderBackButton } from './HeaderBackButton';
+export type { HeaderBackButtonProps } from './HeaderBackButton';
 export { IconBadge } from './IconBadge';
 export type { IconBadgeProps } from './IconBadge';
 export { ListRow } from './ListRow';

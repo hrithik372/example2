@@ -6,9 +6,11 @@ import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { Button, ErrorBoundary, LoadingState, StatusBanner } from '@/components';
+import { Button, ErrorBoundary, HeaderBackButton, LoadingState, StatusBanner } from '@/components';
+import { ROUTES } from '@/constants';
 import { useAppStore, useBootstrapStatus, useSettings } from '@/store';
 import { ThemeProvider, useTheme } from '@/theme';
+import { buildStackHeaderOptions } from '@/utils';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Ignore if splash screen is already hidden in dev reload or web.
@@ -62,20 +64,85 @@ function RootNavigator() {
       <Stack
         screenOptions={{
           headerShown: false,
+          animation: 'slide_from_right',
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="index" options={{ animation: 'none' }} />
+        <Stack.Screen
+          name="(auth)"
+          options={{
+            animation: 'fade',
+            gestureEnabled: false,
+          }}
+        />
+        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+        <Stack.Screen
+          name="calculator"
+          options={{
+            ...buildStackHeaderOptions(theme, 'Calculator'),
+            animation: 'slide_from_right',
+            headerLeft: () => (
+              <HeaderBackButton fallbackHref={ROUTES.homeTab} label="Back to Home" />
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="records/[id]"
+          options={{
+            ...buildStackHeaderOptions(theme, 'Record Details'),
+            animation: 'slide_from_right',
+            headerLeft: () => (
+              <HeaderBackButton fallbackHref={ROUTES.historyTab} label="Back to History" />
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="categories/[id]"
+          options={{
+            ...buildStackHeaderOptions(theme, 'Category'),
+            animation: 'slide_from_right',
+            headerLeft: () => (
+              <HeaderBackButton fallbackHref={ROUTES.toolsTab} label="Back to Categories" />
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="settings/appearance"
+          options={{
+            ...buildStackHeaderOptions(theme, 'Appearance'),
+            animation: 'slide_from_right',
+            headerLeft: () => (
+              <HeaderBackButton fallbackHref={ROUTES.settingsTab} label="Back to Settings" />
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="settings/security"
+          options={{
+            ...buildStackHeaderOptions(theme, 'Security & Lock'),
+            animation: 'slide_from_right',
+            headerLeft: () => (
+              <HeaderBackButton fallbackHref={ROUTES.settingsTab} label="Back to Settings" />
+            ),
+          }}
+        />
         <Stack.Screen
           name="modal/info"
           options={{
+            ...buildStackHeaderOptions(theme, 'Workspace Details'),
             presentation: 'modal',
-            headerShown: true,
-            title: 'Workspace Details',
-            headerStyle: { backgroundColor: theme.colors.surface },
-            headerTintColor: theme.colors.textPrimary,
+            animation: 'slide_from_bottom',
+            headerLeft: () => (
+              <HeaderBackButton fallbackHref={ROUTES.tabs} label="Close Workspace Details" />
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="+not-found"
+          options={{
+            ...buildStackHeaderOptions(theme, 'Not Found'),
+            animation: 'fade',
           }}
         />
       </Stack>
