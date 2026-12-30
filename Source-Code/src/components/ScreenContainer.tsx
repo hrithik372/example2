@@ -1,12 +1,22 @@
 import React from 'react';
-import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
+import { useResponsive } from '@/hooks';
 import { useTheme } from '@/theme';
 
 export interface ScreenContainerProps {
   children: React.ReactNode;
   scrollable?: boolean;
+  avoidKeyboard?: boolean;
+  centered?: boolean;
   edges?: Edge[];
   contentStyle?: ViewStyle;
 }
@@ -14,31 +24,50 @@ export interface ScreenContainerProps {
 export function ScreenContainer({
   children,
   scrollable = true,
+  avoidKeyboard = false,
+  centered = false,
   edges = ['left', 'right'],
   contentStyle,
 }: ScreenContainerProps) {
   const { theme } = useTheme();
-  const basePadding = {
-    paddingHorizontal: theme.spacing.lg,
-    paddingVertical: theme.spacing.lg,
-    gap: theme.spacing.lg,
+  const responsive = useResponsive();
+
+  const innerStyle: ViewStyle = {
+    width: '100%',
+    maxWidth: responsive.contentMaxWidth,
+    alignSelf: 'center',
+    paddingHorizontal: responsive.horizontalPadding,
+    paddingVertical: responsive.sectionGap,
+    gap: responsive.sectionGap,
+    ...(centered ? { justifyContent: 'center' as const } : {}),
   };
+
+  const body = scrollable ? (
+    <ScrollView
+      contentContainerStyle={[styles.scrollContent, innerStyle, contentStyle]}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+    >
+      {children}
+    </ScrollView>
+  ) : (
+    <View style={[styles.flex, innerStyle, contentStyle]}>{children}</View>
+  );
 
   return (
     <SafeAreaView
       edges={edges}
       style={[styles.safeArea, { backgroundColor: theme.colors.background }]}
     >
-      {scrollable ? (
-        <ScrollView
-          contentContainerStyle={[basePadding, styles.scrollContent, contentStyle]}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+      {avoidKeyboard ? (
+        <KeyboardAvoidingView
+          style={styles.flex}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-          {children}
-        </ScrollView>
+          {body}
+        </KeyboardAvoidingView>
       ) : (
-        <View style={[styles.flex, basePadding, contentStyle]}>{children}</View>
+        body
       )}
     </SafeAreaView>
   );

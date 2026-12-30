@@ -24,39 +24,43 @@ export function LockGatePanel() {
   };
 
   return (
-    <ScreenContainer edges={['top', 'bottom', 'left', 'right']} contentStyle={styles.container}>
+    <ScreenContainer edges={['top', 'bottom', 'left', 'right']} centered>
       <Card elevated style={[styles.card, { gap: theme.spacing.lg }]}>
         <View style={styles.iconWrap}>
           <IconBadge
             name="lock-closed"
-            size={28}
-            containerSize={60}
+            size="xl"
+            containerSize={68}
             circular
             color={theme.colors.accent}
             backgroundColor={theme.colors.accentSoft}
           />
         </View>
-        <AppText variant="title" style={styles.centered}>
-          Workspace Locked
-        </AppText>
-        <AppText variant="body" tone="secondary" style={styles.centered}>
-          PIN and biometric authentication will be wired here in Stage 9.
-        </AppText>
+        <View style={{ gap: theme.spacing.xs }}>
+          <AppText variant="title" style={styles.centered}>
+            Workspace Locked
+          </AppText>
+          <AppText variant="body" tone="secondary" style={styles.centered}>
+            PIN and biometric authentication will be wired here in Stage 9.
+          </AppText>
+        </View>
         <StatusBanner
           tone="info"
           title="Security Service Ready"
           message="Authentication guard, biometric capability checks, and route redirection are decoupled."
         />
-        <Button label="Unlock Preview Shell" onPress={handleUnlock} />
+        <Button
+          label="Unlock Preview Shell"
+          size="lg"
+          leftIcon="lock-open-outline"
+          onPress={handleUnlock}
+        />
       </Card>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    justifyContent: 'center',
-  },
   card: {
     alignItems: 'stretch',
   },

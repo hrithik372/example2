@@ -1,7 +1,16 @@
 import { router } from 'expo-router';
 import React from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, ScreenContainer, SectionHeader, StatusBanner } from '@/components';
+import {
+  Badge,
+  Button,
+  Card,
+  Divider,
+  ScreenContainer,
+  SectionHeader,
+  StatusBanner,
+} from '@/components';
 import { ROUTES } from '@/constants';
 import { useAppStore, useSettings } from '@/store';
 import { useTheme } from '@/theme';
@@ -29,23 +38,51 @@ export function SecuritySettingsPanel() {
         <StatusBanner tone="danger" title="Update failed" message={lastError.message} />
       ) : null}
 
-      <Card elevated style={{ gap: theme.spacing.md }}>
-        <SectionHeader
-          title="Launch Lock"
-          subtitle={`Currently ${settings.lockEnabled ? 'enabled' : 'disabled'}. Full PIN & biometric auth ship in Stage 9.`}
+      <Card elevated style={{ gap: theme.spacing.lg }}>
+        <View style={styles.headerRow}>
+          <SectionHeader
+            title="Launch Lock"
+            subtitle="Protect your workspace with a lock gate on startup."
+          />
+          <Badge
+            label={settings.lockEnabled ? 'ENABLED' : 'DISABLED'}
+            tone={settings.lockEnabled ? 'warning' : 'neutral'}
+          />
+        </View>
+        <Divider />
+        <StatusBanner
+          tone="info"
+          title="Stage 9 integration point"
+          message="Salted PIN storage (SecureStore) and biometric authentication connect directly here."
         />
         <Button
           label={settings.lockEnabled ? 'Disable Launch Lock' : 'Enable Launch Lock'}
-          variant="secondary"
+          variant={settings.lockEnabled ? 'danger' : 'primary'}
+          leftIcon={settings.lockEnabled ? 'lock-open-outline' : 'lock-closed'}
           onPress={handleToggleLock}
         />
-        <Button label="Preview Lock Screen" variant="ghost" onPress={handlePreviewLock} />
+        <Button
+          label="Preview Lock Screen"
+          variant="ghost"
+          rightIcon="arrow-forward-outline"
+          onPress={handlePreviewLock}
+        />
         <Button
           label="Back to Settings"
           variant="secondary"
+          leftIcon="arrow-back-outline"
           onPress={() => safeGoBack(ROUTES.settingsTab)}
         />
       </Card>
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+});

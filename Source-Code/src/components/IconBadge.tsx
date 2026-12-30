@@ -1,15 +1,16 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useTheme } from '@/theme';
+import { useTheme, type IconSizeToken } from '@/theme';
 import type { SafeIconName } from '@/utils';
+
+import { AppIcon } from './AppIcon';
 
 export interface IconBadgeProps {
   name: SafeIconName;
   color?: string;
   backgroundColor?: string;
-  size?: number;
+  size?: IconSizeToken | number;
   containerSize?: number;
   circular?: boolean;
 }
@@ -18,7 +19,7 @@ export function IconBadge({
   name,
   color,
   backgroundColor,
-  size = 20,
+  size = 'md',
   containerSize = 40,
   circular = false,
 }: IconBadgeProps) {
@@ -35,7 +36,7 @@ export function IconBadge({
         },
       ]}
     >
-      <Ionicons name={name} size={size} color={color ?? theme.colors.accent} />
+      <AppIcon name={name} size={size} color={color ?? theme.colors.accent} />
     </View>
   );
 }

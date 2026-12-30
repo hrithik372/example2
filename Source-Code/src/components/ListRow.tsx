@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { touchTargetMinHeight, useTheme } from '@/theme';
 import type { SafeIconName } from '@/utils';
 
+import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
 import { Card } from './Card';
 import { IconBadge } from './IconBadge';
@@ -48,17 +48,17 @@ export function ListRow({
         />
       ) : null}
       <View style={styles.textWrap}>
-        <AppText variant="subtitle">{title}</AppText>
+        <AppText variant="subtitle" numberOfLines={1}>
+          {title}
+        </AppText>
         {subtitle ? (
-          <AppText variant="caption" tone="muted">
+          <AppText variant="caption" tone="muted" numberOfLines={2}>
             {subtitle}
           </AppText>
         ) : null}
       </View>
       {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
-      {showChevron ? (
-        <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />
-      ) : null}
+      {showChevron ? <AppIcon name="chevron-forward" size="sm" tone="muted" /> : null}
     </>
   );
 
@@ -79,12 +79,13 @@ export function ListRow({
       style={({ pressed }) => [
         styles.row,
         styles.interactive,
+        elevated && !pressed ? theme.elevation.sm : theme.elevation.none,
         {
           gap: theme.spacing.md,
           padding: theme.spacing.lg,
           borderRadius: theme.radii.lg,
           borderWidth: 1,
-          borderColor: theme.colors.border,
+          borderColor: pressed ? theme.colors.borderStrong : theme.colors.border,
           backgroundColor: pressed
             ? theme.colors.surfaceMuted
             : elevated

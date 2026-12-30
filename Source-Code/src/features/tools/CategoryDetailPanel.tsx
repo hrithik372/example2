@@ -1,10 +1,13 @@
 import { router } from 'expo-router';
 import React from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import {
   AppText,
+  Badge,
   Button,
   Card,
+  Divider,
   EmptyState,
   IconBadge,
   ScreenContainer,
@@ -27,9 +30,19 @@ export function CategoryDetailPanel({ categoryId }: CategoryDetailPanelProps) {
 
   if (!category) {
     return (
-      <ScreenContainer edges={['bottom', 'left', 'right']} contentStyle={{ justifyContent: 'center' }}>
-        <Card>
+      <ScreenContainer edges={['bottom', 'left', 'right']} centered>
+        <Card elevated>
           <EmptyState
+            icon={
+              <IconBadge
+                name="folder-outline"
+                size="xl"
+                containerSize={60}
+                circular
+                color={theme.colors.warning}
+                backgroundColor={theme.colors.warningSoft}
+              />
+            }
             title="Category not found"
             description="This category may have been removed or the link is invalid."
             actionLabel="Back to Categories"
@@ -42,32 +55,68 @@ export function CategoryDetailPanel({ categoryId }: CategoryDetailPanelProps) {
 
   return (
     <ScreenContainer edges={['bottom', 'left', 'right']}>
-      <Card elevated style={{ gap: theme.spacing.md }}>
-        <IconBadge
-          name={resolveCategoryIcon(category.icon)}
-          color={category.color}
-          size={24}
-          containerSize={52}
-        />
+      <Card elevated style={{ gap: theme.spacing.lg }}>
+        <View style={styles.headerRow}>
+          <IconBadge
+            name={resolveCategoryIcon(category.icon)}
+            color={category.color}
+            size="lg"
+            containerSize={56}
+          />
+          <View style={styles.headerMeta}>
+            <Badge
+              label={category.isDefault ? 'BUILT-IN' : 'CUSTOM'}
+              tone={category.isDefault ? 'accent' : 'neutral'}
+            />
+          </View>
+        </View>
         <SectionHeader
           title={category.name}
-          subtitle={category.isDefault ? 'Built-in default category' : 'Custom category'}
+          subtitle={category.isDefault ? 'Default seeded category' : 'User-created category'}
         />
-        <AppText variant="bodySmall" tone="secondary">
-          Category ID: {category.id}
-        </AppText>
+        <Divider />
+        <View style={styles.metaRow}>
+          <AppText variant="label" tone="muted">
+            IDENTIFIER
+          </AppText>
+          <AppText variant="mono" tone="secondary">
+            {category.id}
+          </AppText>
+        </View>
         <StatusBanner
           tone="info"
           title="Filtered records coming in Stage 12"
           message="Category-scoped history and custom presets will attach directly to this screen."
         />
-        <Button label="Open Calculator" onPress={() => router.push(ROUTES.calculator)} />
+        <Button
+          label="Open Calculator"
+          leftIcon="calculator"
+          onPress={() => router.push(ROUTES.calculator)}
+        />
         <Button
           label="Back to Categories"
           variant="secondary"
+          leftIcon="arrow-back-outline"
           onPress={() => safeGoBack(ROUTES.toolsTab)}
         />
       </Card>
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  headerMeta: {
+    alignItems: 'flex-end',
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+});

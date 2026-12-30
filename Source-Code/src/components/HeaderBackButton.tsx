@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { Href } from 'expo-router';
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
@@ -6,6 +5,8 @@ import { Pressable, StyleSheet } from 'react-native';
 import { ROUTES } from '@/constants';
 import { touchTargetMinHeight, useTheme } from '@/theme';
 import { safeGoBack } from '@/utils';
+
+import { AppIcon } from './AppIcon';
 
 export interface HeaderBackButtonProps {
   fallbackHref?: Href;
@@ -26,7 +27,7 @@ export function HeaderBackButton({
       onPress={() => safeGoBack(fallbackHref)}
       style={({ pressed }) => [styles.button, { opacity: pressed ? 0.6 : 1 }]}
     >
-      <Ionicons name="chevron-back" size={24} color={theme.colors.textPrimary} />
+      <AppIcon name="chevron-back" size="lg" color={theme.colors.textPrimary} />
     </Pressable>
   );
 }

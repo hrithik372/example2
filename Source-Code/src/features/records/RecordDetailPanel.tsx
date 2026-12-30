@@ -2,9 +2,12 @@ import React, { useEffect, useState } from 'react';
 
 import {
   AppText,
+  Badge,
   Button,
   Card,
+  Divider,
   EmptyState,
+  IconBadge,
   LoadingState,
   ScreenContainer,
   SectionHeader,
@@ -59,9 +62,19 @@ export function RecordDetailPanel({ recordId }: RecordDetailPanelProps) {
 
   if (!state.record) {
     return (
-      <ScreenContainer edges={['bottom', 'left', 'right']} contentStyle={{ justifyContent: 'center' }}>
-        <Card>
+      <ScreenContainer edges={['bottom', 'left', 'right']} centered>
+        <Card elevated>
           <EmptyState
+            icon={
+              <IconBadge
+                name="document-text-outline"
+                size="xl"
+                containerSize={60}
+                circular
+                color={theme.colors.warning}
+                backgroundColor={theme.colors.warningSoft}
+              />
+            }
             title="Record unavailable"
             description={state.errorMessage ?? 'This record could not be found.'}
             actionLabel="Back to History"
@@ -76,14 +89,23 @@ export function RecordDetailPanel({ recordId }: RecordDetailPanelProps) {
 
   return (
     <ScreenContainer edges={['bottom', 'left', 'right']}>
-      <Card elevated style={{ gap: theme.spacing.md }}>
-        <SectionHeader title={record.title} subtitle={`Expression: ${record.expression}`} />
-        <AppText variant="display">{record.resultValue}</AppText>
+      <Card elevated style={{ gap: theme.spacing.lg }}>
+        <Badge
+          label={record.isPinned ? 'PINNED RECORD' : 'SAVED RECORD'}
+          tone={record.isPinned ? 'accent' : 'neutral'}
+        />
+        <SectionHeader title={record.title} subtitle={record.expression} />
+        <AppText variant="numeric">{record.resultValue}</AppText>
+        <Divider />
         {record.notes ? (
           <AppText variant="bodySmall" tone="secondary">
             {record.notes}
           </AppText>
-        ) : null}
+        ) : (
+          <AppText variant="bodySmall" tone="muted">
+            No notes attached to this record.
+          </AppText>
+        )}
         <StatusBanner
           tone="info"
           title="Edit & soft-delete actions"
@@ -92,6 +114,7 @@ export function RecordDetailPanel({ recordId }: RecordDetailPanelProps) {
         <Button
           label="Back to History"
           variant="secondary"
+          leftIcon="arrow-back-outline"
           onPress={() => safeGoBack(ROUTES.historyTab)}
         />
       </Card>
