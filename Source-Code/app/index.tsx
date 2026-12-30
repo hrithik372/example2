@@ -1,14 +1,10 @@
 import { Redirect } from 'expo-router';
 import React from 'react';
 
-import { useAppStore } from '@/store';
+import { ROUTES } from '@/constants';
+import { useIsLocked } from '@/store';
 
 export default function IndexGate() {
-  const isLocked = useAppStore((state) => state.isLocked);
-
-  if (isLocked) {
-    return <Redirect href="/(auth)/lock" />;
-  }
-
-  return <Redirect href="/(tabs)" />;
+  const isLocked = useIsLocked();
+  return <Redirect href={isLocked ? ROUTES.lock : ROUTES.tabs} />;
 }

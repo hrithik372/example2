@@ -1,5 +1,7 @@
-export type ThemeMode = 'system' | 'light' | 'dark';
-export type ResolvedScheme = 'light' | 'dark';
+import { APP_CONSTANTS } from '@/constants';
+import type { ResolvedScheme, ThemeMode } from '@/types';
+
+export type { ResolvedScheme, ThemeMode };
 
 export interface ColorPalette {
   background: string;
@@ -103,7 +105,7 @@ export const typography = {
   mono: { fontSize: 13, lineHeight: 18, fontWeight: '500' as const },
 } as const;
 
-export const touchTargetMinHeight = 48;
+export const touchTargetMinHeight = APP_CONSTANTS.minTouchTargetHeight;
 
 export interface Theme {
   scheme: ResolvedScheme;

@@ -1,9 +1,11 @@
 import * as SQLite from 'expo-sqlite';
 
+import { APP_CONSTANTS } from '@/constants';
+
 import { runMigrations } from './migrate';
 import type { DatabaseExecutor } from './types';
 
-export const DATABASE_NAME = 'safecal.db';
+export const DATABASE_NAME = APP_CONSTANTS.databaseName;
 
 let databasePromise: Promise<DatabaseExecutor> | null = null;
 

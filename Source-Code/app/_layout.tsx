@@ -2,12 +2,12 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AppText, Button, ErrorBoundary, StatusBanner } from '@/components';
-import { useAppStore } from '@/store';
+import { Button, ErrorBoundary, LoadingState, StatusBanner } from '@/components';
+import { useAppStore, useBootstrapStatus, useSettings } from '@/store';
 import { ThemeProvider, useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
@@ -16,7 +16,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {
 
 function RootNavigator() {
   const { theme } = useTheme();
-  const bootstrapStatus = useAppStore((state) => state.bootstrapStatus);
+  const bootstrapStatus = useBootstrapStatus();
   const bootstrapError = useAppStore((state) => state.bootstrapError);
   const bootstrap = useAppStore((state) => state.bootstrap);
 
@@ -31,19 +31,17 @@ function RootNavigator() {
   }, [bootstrapStatus]);
 
   if (bootstrapStatus === 'idle' || bootstrapStatus === 'loading') {
-    return (
-      <View style={[styles.centered, { backgroundColor: theme.colors.background }]}>
-        <ActivityIndicator size="large" color={theme.colors.accent} />
-        <AppText variant="bodySmall" tone="secondary" style={styles.spacingTop}>
-          Initializing SafeCal workspace...
-        </AppText>
-      </View>
-    );
+    return <LoadingState message="Initializing SafeCal workspace..." />;
   }
 
   if (bootstrapStatus === 'error') {
     return (
-      <View style={[styles.centered, { backgroundColor: theme.colors.background, padding: 24 }]}>
+      <View
+        style={[
+          styles.centered,
+          { backgroundColor: theme.colors.background, padding: theme.spacing.xxl },
+        ]}
+      >
         <StatusBanner
           tone="danger"
           title="Startup failed"
@@ -52,7 +50,7 @@ function RootNavigator() {
         <Button
           label="Retry Startup"
           onPress={() => void bootstrap()}
-          style={styles.spacingTopLarge}
+          style={{ marginTop: theme.spacing.lg }}
         />
       </View>
     );
@@ -86,13 +84,13 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
-  const themeMode = useAppStore((state) => state.settings.themeMode);
+  const settings = useSettings();
 
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
         <ErrorBoundary>
-          <ThemeProvider mode={themeMode}>
+          <ThemeProvider mode={settings.themeMode}>
             <RootNavigator />
           </ThemeProvider>
         </ErrorBoundary>
@@ -109,11 +107,5 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  spacingTop: {
-    marginTop: 12,
-  },
-  spacingTopLarge: {
-    marginTop: 16,
   },
 });

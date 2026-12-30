@@ -1,3 +1,5 @@
+import { DEFAULT_CATEGORY_SEEDS } from '@/constants';
+
 import type { Migration } from './types';
 
 export const migrations: Migration[] = [
@@ -70,18 +72,12 @@ export const migrations: Migration[] = [
     name: 'seed_default_categories',
     async up(db) {
       const now = new Date().toISOString();
-      const defaults: [string, string, string, string][] = [
-        ['cat-general', 'General', '#0284C7', 'calculator'],
-        ['cat-finance', 'Finance', '#059669', 'wallet'],
-        ['cat-unit', 'Unit & Metric', '#7C3AED', 'swap-horizontal'],
-        ['cat-private', 'Private Vault', '#D97706', 'lock-closed'],
-      ];
 
-      for (const [id, name, color, icon] of defaults) {
+      for (const seed of DEFAULT_CATEGORY_SEEDS) {
         await db.runAsync(
           `INSERT OR IGNORE INTO categories (id, name, color, icon, is_default, created_at, updated_at)
            VALUES (?, ?, ?, ?, 1, ?, ?)`,
-          [id, name, color, icon, now, now],
+          [seed.id, seed.name, seed.color, seed.icon, now, now],
         );
       }
     },

@@ -4,11 +4,13 @@ export type { MigrationSummary } from './migrate';
 export { migrations } from './migrations';
 export {
   countActiveRecords,
+  countCategories,
   createRecord,
-  generateId,
+  getRecordById,
   listActiveRecords,
   listCategories,
   loadAppSettings,
+  restoreRecord,
   saveSetting,
   softDeleteRecord,
 } from './repositories';

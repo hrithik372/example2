@@ -1,21 +1,26 @@
 import { z } from 'zod';
 
-export const themeModeSchema = z.enum(['system', 'light', 'dark']);
-export type ThemeModeSetting = z.infer<typeof themeModeSchema>;
+import type { EntityId, ISODateString } from './common';
 
-export const autoLockTimeoutSchema = z.enum(['immediate', '1m', '5m', '15m', 'never']);
-export type AutoLockTimeout = z.infer<typeof autoLockTimeoutSchema>;
+export const hexColorSchema = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
 export const categorySchema = z.object({
   id: z.string().min(1),
   name: z.string().trim().min(1).max(60),
-  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  color: hexColorSchema,
   icon: z.string().min(1).max(40),
   isDefault: z.boolean(),
   createdAt: z.string().min(1),
   updatedAt: z.string().min(1),
 });
 export type Category = z.infer<typeof categorySchema>;
+
+export const categoryInputSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  color: hexColorSchema,
+  icon: z.string().trim().min(1).max(40),
+});
+export type CategoryInput = z.infer<typeof categoryInputSchema>;
 
 export const recordInputSchema = z.object({
   title: z.string().trim().min(1).max(120),
@@ -28,44 +33,32 @@ export const recordInputSchema = z.object({
 export type RecordInput = z.infer<typeof recordInputSchema>;
 
 export interface SafeCalRecord extends RecordInput {
-  id: string;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string | null;
+  id: EntityId;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
+  deletedAt: ISODateString | null;
 }
 
 export interface PresetRecord {
-  id: string;
+  id: EntityId;
   name: string;
   expressionTemplate: string;
-  categoryId: string | null;
-  createdAt: string;
-  updatedAt: string;
+  categoryId: EntityId | null;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
 }
-
-export interface AppSettings {
-  hasOnboarded: boolean;
-  themeMode: ThemeModeSetting;
-  lockEnabled: boolean;
-  biometricsEnabled: boolean;
-  autoLockTimeout: AutoLockTimeout;
-  precisionDigits: number;
-}
-
-export const DEFAULT_APP_SETTINGS: AppSettings = {
-  hasOnboarded: false,
-  themeMode: 'system',
-  lockEnabled: false,
-  biometricsEnabled: false,
-  autoLockTimeout: '5m',
-  precisionDigits: 6,
-};
 
 export interface AuditLogEntry {
-  id: string;
+  id: EntityId;
   action: string;
   entityType: string;
-  entityId: string | null;
+  entityId: EntityId | null;
   summary: string;
-  createdAt: string;
+  createdAt: ISODateString;
+}
+
+export interface WorkspaceSummary {
+  activeRecordCount: number;
+  categoryCount: number;
+  schemaVersion: number;
 }

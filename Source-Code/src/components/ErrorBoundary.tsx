@@ -1,6 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { logger } from '@/services/logger/loggerService';
+import { darkPalette, radii, spacing, touchTargetMinHeight, typography } from '@/theme';
+
 interface ErrorBoundaryState {
   hasError: boolean;
   errorMessage: string | null;
@@ -24,7 +27,10 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   }
 
   override componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error('[SafeCal ErrorBoundary]', error.message, info.componentStack);
+    logger.error('ErrorBoundary', 'Unhandled render error', {
+      error,
+      componentStack: info.componentStack,
+    });
   }
 
   private handleReset = () => {
@@ -59,33 +65,30 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#0B1120',
-    gap: 12,
+    padding: spacing.xxl,
+    backgroundColor: darkPalette.background,
+    gap: spacing.md,
   },
   title: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#F1F5F9',
+    ...typography.title,
+    color: darkPalette.textPrimary,
   },
   message: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: '#94A3B8',
+    ...typography.bodySmall,
+    color: darkPalette.textMuted,
     textAlign: 'center',
   },
   button: {
-    marginTop: 8,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 12,
-    backgroundColor: '#38BDF8',
-    minHeight: 48,
+    marginTop: spacing.sm,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderRadius: radii.md,
+    backgroundColor: darkPalette.accent,
+    minHeight: touchTargetMinHeight,
     justifyContent: 'center',
   },
   buttonText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#0B1120',
+    ...typography.subtitle,
+    color: darkPalette.textInverse,
   },
 });
